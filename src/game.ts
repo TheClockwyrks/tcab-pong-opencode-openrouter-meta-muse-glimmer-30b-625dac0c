@@ -324,8 +324,14 @@ export class CaromGame {
     if (!s.paddleOverride) {
       if (!left.manual) {
         let vy = 0;
-        if (s.keys.has('KeyW') || s.keys.has('ArrowUp')) vy = -PADDLE_SPEED;
-        if (s.keys.has('KeyS') || s.keys.has('ArrowDown')) vy = PADDLE_SPEED;
+        if (s.mode === 'versus') {
+          if (s.keys.has('KeyW')) vy = -PADDLE_SPEED;
+          if (s.keys.has('KeyS')) vy = PADDLE_SPEED;
+        } else {
+          // solo: allow W/S or Arrow
+          if (s.keys.has('KeyW') || s.keys.has('ArrowUp')) vy = -PADDLE_SPEED;
+          if (s.keys.has('KeyS') || s.keys.has('ArrowDown')) vy = PADDLE_SPEED;
+        }
         left.vy = vy;
       }
       // right paddle
